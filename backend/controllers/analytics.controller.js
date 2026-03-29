@@ -5,6 +5,9 @@ import User from "../models/user.model.js";
 export const getAnalyticsData = async () => {
 	const totalUsers = await User.countDocuments();
 	const totalProducts = await Product.countDocuments();
+	const lowStockProducts = await Product.countDocuments({
+		$expr: { $lte: ["$stock", "$lowStockThreshold"] },
+	});
 
 	const salesData = await Order.aggregate([
 		{
@@ -17,12 +20,46 @@ export const getAnalyticsData = async () => {
 	]);
 
 	const { totalSales, totalRevenue } = salesData[0] || { totalSales: 0, totalRevenue: 0 };
+	const averageOrderValue = totalSales > 0 ? totalRevenue / totalSales : 0;
+
+	const categoryRevenue = await Order.aggregate([
+		{ $unwind: "$products" },
+		{
+			$lookup: {
+				from: "products",
+				localField: "products.product",
+				foreignField: "_id",
+				as: "productDetails",
+			},
+		},
+		{ $unwind: "$productDetails" },
+		{
+			$group: {
+				_id: "$productDetails.category",
+				totalRevenue: { $sum: { $multiply: ["$products.quantity", "$products.price"] } },
+			},
+		},
+		{ $sort: { totalRevenue: -1 } },
+		{ $limit: 1 },
+	]);
+
+	const topRevenueCategory = categoryRevenue[0]
+		? {
+				name: categoryRevenue[0]._id,
+				revenue: categoryRevenue[0].totalRevenue,
+		  }
+		: null;
 
 	return {
 		users: totalUsers,
 		products: totalProducts,
 		totalSales,
 		totalRevenue,
+		averageOrderValue,
+		topRevenueCategory,
+		lowStockProducts,
+		// Placeholder: Add marketplace commission metrics here in the future.
+		// Placeholder: Add premium membership subscription metrics here in the future.
 	};
 };
 

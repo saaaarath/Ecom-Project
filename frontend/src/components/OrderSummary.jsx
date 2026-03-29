@@ -6,7 +6,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import axios from "../lib/axios";
 
 const stripePromise = loadStripe(
-	"pk_test_51KZYccCoOZF2UhtOwdXQl3vcizup20zqKqT9hVUIsVzsdBrhqbUI2fE0ZdEVLdZfeHjeyFXtqaNsyCJCmZWnjNZa00PzMAjlcL"
+	"pk_test_51TBSicDzcuhIfZCtDBIkVVShFpjGDEIcCz0YIgSNPiEMB9kqPPv7p4ZWjuh8LlACBGTYxujSllNHznMZViCgrXCs00dqxSABG6"
 );
 
 const OrderSummary = () => {
@@ -42,6 +42,10 @@ const OrderSummary = () => {
 			transition={{ duration: 0.5 }}
 		>
 			<p className='text-xl font-semibold text-emerald-400'>Order summary</p>
+			<div className='rounded-md border border-emerald-500/30 bg-gray-700/60 px-3 py-2'>
+				<p className='text-xs font-semibold uppercase tracking-wide text-emerald-300'>Fast Checkout Label</p>
+				<p className='text-sm text-gray-300'>Secure Stripe checkout with minimal redirects.</p>
+			</div>
 
 			<div className='space-y-4'>
 				<div className='space-y-2'>

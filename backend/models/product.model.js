@@ -27,6 +27,21 @@ const productSchema = new mongoose.Schema(
 			type: Boolean,
 			default: false,
 		},
+		pushPriority: {
+			type: Number,
+			default: 0,
+			min: 0,
+		},
+		stock: {
+			type: Number,
+			default: 20,
+			min: 0,
+		},
+		lowStockThreshold: {
+			type: Number,
+			default: 5,
+			min: 0,
+		},
 	},
 	{ timestamps: true }
 );

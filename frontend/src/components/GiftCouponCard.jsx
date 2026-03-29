@@ -31,6 +31,11 @@ const GiftCouponCard = () => {
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.5, delay: 0.2 }}
 		>
+			<div className='rounded-md border border-emerald-500/30 bg-gray-700/60 px-3 py-2'>
+				<p className='text-xs font-semibold uppercase tracking-wide text-emerald-300'>Smart Discount Badge</p>
+				<p className='text-sm text-gray-300'>Auto coupon generation is enabled for eligible shoppers.</p>
+			</div>
+
 			<div className='space-y-4'>
 				<div>
 					<label htmlFor='voucher' className='mb-2 block text-sm font-medium text-gray-300'>

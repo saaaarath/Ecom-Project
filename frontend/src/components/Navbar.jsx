@@ -13,7 +13,7 @@ const Navbar = () => {
 			<div className='container mx-auto px-4 py-3'>
 				<div className='flex flex-wrap justify-between items-center'>
 					<Link to='/' className='text-2xl font-bold text-emerald-400 items-center space-x-2 flex'>
-						E-Commerce
+						StyleSphere
 					</Link>
 
 					<nav className='flex flex-wrap items-center gap-4'>
@@ -41,6 +41,11 @@ const Navbar = () => {
 									</span>
 								)}
 							</Link>
+						)}
+						{user && (
+							<span className='rounded-full border border-emerald-500/40 bg-gray-800 px-3 py-1 text-xs font-semibold text-emerald-300'>
+								Fast Cart (Redis)
+							</span>
 						)}
 						{isAdmin && (
 							<Link

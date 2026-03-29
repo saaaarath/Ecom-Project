@@ -1,6 +1,15 @@
 import Coupon from "../models/coupon.model.js";
 import Order from "../models/order.model.js";
 import { stripe } from "../lib/stripe.js";
+import User from "../models/user.model.js";
+import { redis } from "../lib/redis.js";
+
+const resolveFrequencySegment = (orderCount) => {
+	if (orderCount >= 8) return "loyal";
+	if (orderCount >= 4) return "active";
+	if (orderCount >= 2) return "occasional";
+	return "new";
+};
 
 export const createCheckoutSession = async (req, res) => {
 	try {
@@ -105,6 +114,23 @@ export const checkoutSuccess = async (req, res) => {
 			});
 
 			await newOrder.save();
+
+			const user = await User.findById(session.metadata.userId);
+			if (user) {
+				const currentOrders = user.purchaseMetrics?.totalOrders || 0;
+				const nextOrders = currentOrders + 1;
+				const nextTotalSpent = (user.purchaseMetrics?.totalSpent || 0) + newOrder.totalAmount;
+
+				user.purchaseMetrics = {
+					totalOrders: nextOrders,
+					totalSpent: nextTotalSpent,
+					lastOrderAt: new Date(),
+					frequencySegment: resolveFrequencySegment(nextOrders),
+				};
+				await user.save();
+			}
+
+			await redis.del(`cart_activity:${session.metadata.userId}`);
 
 			res.status(200).json({
 				success: true,

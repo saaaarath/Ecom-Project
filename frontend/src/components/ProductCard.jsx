@@ -21,6 +21,18 @@ const ProductCard = ({ product }) => {
 			<div className='relative mx-3 mt-3 flex h-60 overflow-hidden rounded-xl'>
 				<img className='object-cover w-full' src={product.image} alt='product image' />
 				<div className='absolute inset-0 bg-black bg-opacity-20' />
+				<div className='absolute left-3 top-3 flex flex-col gap-2'>
+					{product.pushPriority > 0 && (
+						<span className='rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white'>
+							Featured Push
+						</span>
+					)}
+					{product.isTrending && (
+						<span className='rounded-full bg-gray-900/80 border border-emerald-500/60 px-3 py-1 text-xs font-semibold text-emerald-300'>
+							Trending
+						</span>
+					)}
+				</div>
 			</div>
 
 			<div className='mt-4 px-5 pb-5'>

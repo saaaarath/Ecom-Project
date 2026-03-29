@@ -12,6 +12,9 @@ const CreateProductForm = () => {
 		price: "",
 		category: "",
 		image: "",
+		stock: 20,
+		lowStockThreshold: 5,
+		pushPriority: 0,
 	});
 
 	const { createProduct, loading } = useProductStore();
@@ -20,7 +23,16 @@ const CreateProductForm = () => {
 		e.preventDefault();
 		try {
 			await createProduct(newProduct);
-			setNewProduct({ name: "", description: "", price: "", category: "", image: "" });
+			setNewProduct({
+				name: "",
+				description: "",
+				price: "",
+				category: "",
+				image: "",
+				stock: 20,
+				lowStockThreshold: 5,
+				pushPriority: 0,
+			});
 		} catch {
 			console.log("error creating a product");
 		}
@@ -99,6 +111,55 @@ const CreateProductForm = () => {
 						 focus:border-emerald-500'
 						required
 					/>
+				</div>
+
+				<div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
+					<div>
+						<label htmlFor='stock' className='block text-sm font-medium text-gray-300'>
+							Stock
+						</label>
+						<input
+							type='number'
+							id='stock'
+							name='stock'
+							min='0'
+							value={newProduct.stock}
+							onChange={(e) => setNewProduct({ ...newProduct, stock: Number(e.target.value) })}
+							className='mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500'
+						/>
+					</div>
+
+					<div>
+						<label htmlFor='lowStockThreshold' className='block text-sm font-medium text-gray-300'>
+							Low Stock Alert
+						</label>
+						<input
+							type='number'
+							id='lowStockThreshold'
+							name='lowStockThreshold'
+							min='0'
+							value={newProduct.lowStockThreshold}
+							onChange={(e) =>
+								setNewProduct({ ...newProduct, lowStockThreshold: Number(e.target.value) })
+							}
+							className='mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500'
+						/>
+					</div>
+
+					<div>
+						<label htmlFor='pushPriority' className='block text-sm font-medium text-gray-300'>
+							Push Priority
+						</label>
+						<input
+							type='number'
+							id='pushPriority'
+							name='pushPriority'
+							min='0'
+							value={newProduct.pushPriority}
+							onChange={(e) => setNewProduct({ ...newProduct, pushPriority: Number(e.target.value) })}
+							className='mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500'
+						/>
+					</div>
 				</div>
 
 				<div>

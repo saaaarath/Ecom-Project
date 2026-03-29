@@ -51,6 +51,11 @@ const FeaturedProducts = ({ featuredProducts }) => {
 												alt={product.name}
 												className='w-full h-48 object-cover transition-transform duration-300 ease-in-out hover:scale-110'
 											/>
+											{product.pushPriority > 0 && (
+												<span className='absolute left-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white'>
+													Featured Push
+												</span>
+											)}
 										</div>
 										<div className='p-4'>
 											<h3 className='text-lg font-semibold mb-2 text-white'>{product.name}</h3>

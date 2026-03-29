@@ -10,6 +10,9 @@ const AnalyticsTab = () => {
 		products: 0,
 		totalSales: 0,
 		totalRevenue: 0,
+		averageOrderValue: 0,
+		topRevenueCategory: null,
+		lowStockProducts: 0,
 	});
 	const [isLoading, setIsLoading] = useState(true);
 	const [dailySalesData, setDailySalesData] = useState([]);
@@ -36,6 +39,11 @@ const AnalyticsTab = () => {
 
 	return (
 		<div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+			<div className='mb-6 rounded-lg border border-emerald-500/30 bg-gray-800/80 p-4'>
+				<p className='text-xs font-semibold uppercase tracking-wide text-emerald-300'>Live Admin Insights</p>
+				<p className='mt-1 text-sm text-gray-300'>Real-time analytics powered by MongoDB aggregation pipelines.</p>
+			</div>
+
 			<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8'>
 				<AnalyticsCard
 					title='Total Users'
@@ -61,7 +69,29 @@ const AnalyticsTab = () => {
 					icon={DollarSign}
 					color='from-emerald-500 to-lime-700'
 				/>
+				<AnalyticsCard
+					title='Average Order Value'
+					value={`$${analyticsData.averageOrderValue.toLocaleString(undefined, { maximumFractionDigits: 2 })}`}
+					icon={DollarSign}
+					color='from-emerald-500 to-teal-700'
+				/>
+				<AnalyticsCard
+					title='Top Revenue Category'
+					value={analyticsData.topRevenueCategory?.name || 'N/A'}
+					icon={Package}
+					color='from-emerald-500 to-green-700'
+				/>
+				<AnalyticsCard
+					title='Low Stock Alerts'
+					value={analyticsData.lowStockProducts.toLocaleString()}
+					icon={ShoppingCart}
+					color='from-emerald-500 to-cyan-700'
+				/>
 			</div>
+
+			{/* Placeholder: Marketplace commission model KPI card can be added here. */}
+			{/* Placeholder: Premium membership subscription KPI card can be added here. */}
+
 			<motion.div
 				className='bg-gray-800/60 rounded-lg p-6 shadow-lg'
 				initial={{ opacity: 0, y: 20 }}
@@ -71,7 +101,7 @@ const AnalyticsTab = () => {
 				<ResponsiveContainer width='100%' height={400}>
 					<LineChart data={dailySalesData}>
 						<CartesianGrid strokeDasharray='3 3' />
-						<XAxis dataKey='name' stroke='#D1D5DB' />
+						<XAxis dataKey='date' stroke='#D1D5DB' />
 						<YAxis yAxisId='left' stroke='#D1D5DB' />
 						<YAxis yAxisId='right' orientation='right' stroke='#D1D5DB' />
 						<Tooltip />

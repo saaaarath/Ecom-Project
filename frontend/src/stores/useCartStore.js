@@ -5,6 +5,7 @@ import { toast } from "react-hot-toast";
 export const useCartStore = create((set, get) => ({
 	cart: [],
 	coupon: null,
+	insights: null,
 	total: 0,
 	subtotal: 0,
 	isCouponApplied: false,
@@ -38,13 +39,22 @@ export const useCartStore = create((set, get) => ({
 			const res = await axios.get("/cart");
 			set({ cart: res.data });
 			get().calculateTotals();
+			await get().getCartInsights();
 		} catch (error) {
 			set({ cart: [] });
 			toast.error(error.response.data.message || "An error occurred");
 		}
 	},
+	getCartInsights: async () => {
+		try {
+			const response = await axios.get("/cart/insights");
+			set({ insights: response.data });
+		} catch (error) {
+			console.error("Error fetching cart insights:", error);
+		}
+	},
 	clearCart: async () => {
-		set({ cart: [], coupon: null, total: 0, subtotal: 0 });
+		set({ cart: [], coupon: null, insights: null, total: 0, subtotal: 0 });
 	},
 	addToCart: async (product) => {
 		try {

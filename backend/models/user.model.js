@@ -36,6 +36,25 @@ const userSchema = new mongoose.Schema(
 			enum: ["customer", "admin"],
 			default: "customer",
 		},
+		purchaseMetrics: {
+			totalOrders: {
+				type: Number,
+				default: 0,
+			},
+			totalSpent: {
+				type: Number,
+				default: 0,
+			},
+			lastOrderAt: {
+				type: Date,
+				default: null,
+			},
+			frequencySegment: {
+				type: String,
+				enum: ["new", "occasional", "active", "loyal"],
+				default: "new",
+			},
+		},
 	},
 	{
 		timestamps: true,

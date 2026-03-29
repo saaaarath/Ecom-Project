@@ -6,9 +6,15 @@ import CartItem from "../components/CartItem";
 import PeopleAlsoBought from "../components/PeopleAlsoBought";
 import OrderSummary from "../components/OrderSummary";
 import GiftCouponCard from "../components/GiftCouponCard";
+import { useEffect } from "react";
+import ProductCard from "../components/ProductCard";
 
 const CartPage = () => {
-	const { cart } = useCartStore();
+	const { cart, insights, getCartInsights } = useCartStore();
+
+	useEffect(() => {
+		getCartInsights();
+	}, [getCartInsights]);
 
 	return (
 		<div className='py-8 md:py-16'>
@@ -24,9 +30,45 @@ const CartPage = () => {
 							<EmptyCartUI />
 						) : (
 							<div className='space-y-6'>
+								{insights?.isHighValueUser && (
+									<div className='rounded-lg border border-emerald-500/30 bg-gray-800 p-4'>
+										<p className='text-sm font-semibold uppercase tracking-wide text-emerald-300'>
+											Loyal Customer
+										</p>
+										<p className='mt-1 text-sm text-gray-300'>
+											Thank you for your repeat purchases. Personalized offers are available in your coupon
+											section.
+										</p>
+									</div>
+								)}
+
+								{insights?.isCartAbandoned && insights?.comebackCoupon && (
+									<div className='rounded-lg border border-emerald-500/30 bg-gray-800 p-4'>
+										<p className='text-sm font-semibold uppercase tracking-wide text-emerald-300'>
+											Comeback Discount Unlocked
+										</p>
+										<p className='mt-1 text-sm text-gray-300'>
+											Use code <span className='font-semibold text-emerald-300'>{insights.comebackCoupon.code}</span>{" "}
+											for {insights.comebackCoupon.discountPercentage}% off.
+										</p>
+									</div>
+								)}
+
 								{cart.map((item) => (
 									<CartItem key={item._id} item={item} />
 								))}
+
+								{insights?.leftItems?.length > 0 && (
+									<div className='pt-6'>
+										<h3 className='text-2xl font-semibold text-emerald-400'>You Left Items</h3>
+										<p className='mt-1 text-sm text-gray-400'>Pick up where you left off with fast cart recall.</p>
+										<div className='mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2'>
+											{insights.leftItems.map((item) => (
+												<ProductCard key={item._id} product={item} />
+											))}
+										</div>
+									</div>
+								)}
 							</div>
 						)}
 						{cart.length > 0 && <PeopleAlsoBought />}
