@@ -1,10 +1,12 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import CategoryItem from "../components/CategoryItem";
 import { useProductStore } from "../stores/useProductStore";
 import FeaturedProducts from "../components/FeaturedProducts";
 import ProductCard from "../components/ProductCard";
 import { useUserStore } from "../stores/useUserStore";
 import { useCartStore } from "../stores/useCartStore";
+import LeadCaptureForm from "../components/LeadCaptureForm";
 
 const categories = [
 	{ href: "/jeans", name: "Jeans", imageUrl: "/jeans.jpg" },
@@ -34,6 +36,46 @@ const HomePage = () => {
 	return (
 		<div className='relative min-h-screen text-white overflow-hidden'>
 			<div className='relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16'>
+				<section className='mb-10 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-900/40 via-gray-900 to-gray-900 p-6 sm:p-10'>
+					<p className='text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300'>Season Drop</p>
+					<h1 className='mt-3 text-4xl font-bold sm:text-5xl'>Fresh Fits for Every Day Movement</h1>
+					<p className='mt-4 max-w-2xl text-lg text-gray-300'>
+						Discover curated essentials with limited-time launch pricing and lightning-fast checkout.
+					</p>
+					<div className='mt-6 flex flex-wrap gap-3'>
+						<Link
+							to='/category/jeans'
+							className='rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-emerald-400'
+						>
+							Shop Now
+						</Link>
+						<Link
+							to='/category/jackets'
+							className='rounded-lg border border-emerald-500/40 px-5 py-2.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/10'
+						>
+							View Offers
+						</Link>
+					</div>
+				</section>
+
+				<section className='mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3'>
+					<div className='rounded-xl border border-emerald-500/30 bg-gray-800/80 p-4'>
+						<p className='text-xs font-semibold uppercase tracking-wide text-emerald-300'>Limited Deal</p>
+						<p className='mt-2 text-lg font-bold text-white'>Buy 2, Get 1 Free</p>
+						<p className='mt-1 text-sm text-gray-300'>Applicable on selected tees and denim styles.</p>
+					</div>
+					<div className='rounded-xl border border-emerald-500/30 bg-gray-800/80 p-4'>
+						<p className='text-xs font-semibold uppercase tracking-wide text-emerald-300'>Free Shipping</p>
+						<p className='mt-2 text-lg font-bold text-white'>Orders over $75</p>
+						<p className='mt-1 text-sm text-gray-300'>Instantly applied at checkout with no code required.</p>
+					</div>
+					<div className='rounded-xl border border-emerald-500/30 bg-gray-800/80 p-4'>
+						<p className='text-xs font-semibold uppercase tracking-wide text-emerald-300'>Weekend Flash</p>
+						<p className='mt-2 text-lg font-bold text-white'>Up to 35% Off</p>
+						<p className='mt-1 text-sm text-gray-300'>Get extra savings on trending categories this week.</p>
+					</div>
+				</section>
+
 				<h1 className='text-center text-5xl sm:text-6xl font-bold text-emerald-400 mb-4'>
 					Explore Our Categories
 				</h1>
@@ -83,7 +125,11 @@ const HomePage = () => {
 					))}
 				</div>
 
-				{!loading && products.length > 0 && <FeaturedProducts featuredProducts={products} />}
+				{!loading && products.length > 0 && (
+					<div id='featured'>
+						<FeaturedProducts featuredProducts={products} />
+					</div>
+				)}
 
 				{!loading && trendingProducts.length > 0 && (
 					<div className='py-10'>
@@ -95,6 +141,8 @@ const HomePage = () => {
 						</div>
 					</div>
 				)}
+
+				<LeadCaptureForm />
 			</div>
 		</div>
 	);
